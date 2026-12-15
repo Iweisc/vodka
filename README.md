@@ -50,7 +50,7 @@ First-person FOV requires the supported 1.0.2.1 game executable. Open **Settings
 
 ### Settings in the game's own menu
 
-On the supported 1.0.2.1 game executable, VODKA's options are also rows in the game's own **Settings** menu. Screen and effect options are in **Display**, the first-person options are in **Camera**, and the rest are in two new tabs, **Graphics** and **Advanced Graphics**. They change the same `settings.ini` values as **F10**, which works as before. Set `LARP_NATIVE_SETTINGS=0` to leave the game's menu as it is.
+With `LARP_NATIVE_SETTINGS=1` on the supported 1.0.2.1 game executable, VODKA's options are also rows in the game's own **Settings** menu. Screen and effect options are in **Display**, the first-person options are in **Camera**, and the rest are in two new tabs, **Graphics** and **Advanced Graphics**. They change the same `settings.ini` values as **F10**, which works as before. This is off by default.
 
 ### Linux launcher
 

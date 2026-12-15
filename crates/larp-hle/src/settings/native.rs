@@ -12,7 +12,8 @@
 //!   otherwise.
 //!
 //! The F10 menu shows the same options and stays as it is: both write
-//! through `menu::change`.
+//! through `menu::change`. The rows are there only with
+//! `LARP_NATIVE_SETTINGS=1`.
 //!
 //! A row of ours is laid out like the title's whole-number row and has the
 //! title's stepper as its widget. Its value is the place of the option's
@@ -575,6 +576,9 @@ unsafe fn add_rows(image: &Image, source: *mut u8, rows: *mut i32, place: Group,
         } else {
             had
         };
+        // A row's order is only the key of the title's sort of a group. That
+        // sort has one call site, in the function `count_rows` wraps, and has
+        // run by now, so these numbers never meet the title's own.
         for (i, made) in made.into_iter().enumerate() {
             list.add(first + i).write(new_row(image, made, (first + i) as u32));
         }
@@ -714,11 +718,13 @@ unsafe extern "C" fn reader_destroyed(regs: *mut Regs) {
     }
 }
 
-/// Installs the hooks for the build these offsets are of. Without them the
-/// options are on F10 alone.
+/// Installs the hooks for the build these offsets are of, when
+/// `LARP_NATIVE_SETTINGS=1` asks for them. Without them the options are on
+/// F10 alone.
 pub fn install_for(blake3_hex: &str, base: usize) {
-    if std::env::var("LARP_NATIVE_SETTINGS").is_ok_and(|v| v.trim() == "0") {
-        tracing::info!("settings: on F10 only (LARP_NATIVE_SETTINGS=0)");
+    // Keep this opt-in until the rows have been seen working on more than
+    // one machine.
+    if !std::env::var("LARP_NATIVE_SETTINGS").is_ok_and(|v| v.trim() == "1") {
         return;
     }
     if blake3_hex != crate::mouselook::BUILD {

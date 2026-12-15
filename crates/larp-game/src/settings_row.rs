@@ -86,9 +86,9 @@ mod tests {
     use super::*;
     use crate::rbf::tests::samples;
 
-    fn stock() -> Option<Doc> {
-        let path = samples()?.join("data.rpf/data/ui/ui_content.rpf/settings_menu/controls/list_items/settings_list_item_stepper.zmt");
-        Some(Doc::parse(&std::fs::read(path).expect("the stock stepper row")).expect("a readable layout"))
+    fn stock() -> Doc {
+        let path = samples().join("data.rpf/data/ui/ui_content.rpf/settings_menu/controls/list_items/settings_list_item_stepper.zmt");
+        Doc::parse(&std::fs::read(path).expect("the stock stepper row")).expect("a readable layout")
     }
 
     fn count(at: &Elem, wanted: &dyn Fn(&Elem) -> bool) -> usize {
@@ -105,8 +105,9 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "requires the title's layout files in LARP_RBF_SAMPLES"]
     fn the_patched_row_has_one_more_text_and_reads_back() {
-        let Some(stock) = stock() else { return };
+        let stock = stock();
         let built = patched(&stock).expect("a patched row");
         let read = Doc::parse(&built.write()).expect("a readable layout");
         assert_eq!(read, built);
@@ -120,8 +121,9 @@ mod tests {
     /// and a local binding path in a list of 48 entries without a check. A
     /// longer path in a layout of ours crashed it, so none is added here.
     #[test]
+    #[ignore = "requires the title's layout files in LARP_RBF_SAMPLES"]
     fn the_patched_row_has_no_longer_binding_path_than_the_stock_row() {
-        let Some(stock) = stock() else { return };
+        let stock = stock();
         let built = patched(&stock).expect("a patched row");
         assert_eq!(longest_path(&built.root), longest_path(&stock.root));
         let depth = |doc: &Doc| {

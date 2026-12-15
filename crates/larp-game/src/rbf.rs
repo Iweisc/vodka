@@ -391,10 +391,10 @@ pub(crate) mod tests {
     use std::path::{Path, PathBuf};
 
     /// The title's own files are not in this repository. Tests that need them
-    /// read `LARP_RBF_SAMPLES` (a folder of extracted `.zmt` files) and pass
-    /// without it.
-    pub(crate) fn samples() -> Option<PathBuf> {
-        std::env::var_os("LARP_RBF_SAMPLES").map(PathBuf::from)
+    /// are ignored, and read `LARP_RBF_SAMPLES` (a folder of extracted `.zmt`
+    /// files) when they are asked for with `--ignored`.
+    pub(crate) fn samples() -> PathBuf {
+        std::env::var_os("LARP_RBF_SAMPLES").map(PathBuf::from).expect("LARP_RBF_SAMPLES names the folder of the title's layout files")
     }
 
     fn files(dir: &Path, out: &mut Vec<PathBuf>) {
@@ -430,8 +430,9 @@ pub(crate) mod tests {
     }
 
     #[test]
+    #[ignore = "requires the title's layout files in LARP_RBF_SAMPLES"]
     fn every_stock_file_is_written_back_byte_for_byte() {
-        let Some(dir) = samples() else { return };
+        let dir = samples();
         let mut paths = Vec::new();
         files(&dir, &mut paths);
         let mut checked = 0;

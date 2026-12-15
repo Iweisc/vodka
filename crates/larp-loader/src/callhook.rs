@@ -180,6 +180,38 @@ pub unsafe fn hook_entry(entry: usize, prologue: &[u8], before: Before) -> Resul
     unsafe { write_code(entry, &jump) }
 }
 
+/// Makes the function at `entry`, which begins with the whole instructions
+/// `prologue` (no branch, nothing relative to their address), run
+/// `replacement` instead. Returns the address at which the original still
+/// runs, for the replacement to call: same arguments, same result.
+///
+/// # Safety
+/// As [`hook_entry`]; `replacement` has the function's signature.
+pub unsafe fn replace_entry(entry: usize, prologue: &[u8], replacement: usize) -> Result<usize> {
+    if prologue.len() < 5 {
+        bail!("a prologue of {} bytes has no room for a jump", prologue.len());
+    }
+    // SAFETY: the caller's mapped code.
+    let found = unsafe { std::slice::from_raw_parts(entry as *const u8, prologue.len()) };
+    if found != prologue {
+        bail!("bytes at {entry:#x} are {found:02x?}, expected {prologue:02x?}");
+    }
+    // The page holds the original's start with a jump to its rest, then a
+    // jump to the replacement, which can be out of `rel32` reach of the image.
+    let mut code = prologue.to_vec();
+    for to in [entry + prologue.len(), replacement] {
+        code.extend([0xFF, 0x25, 0, 0, 0, 0]); // jmp [rip]
+        code.extend((to as u64).to_le_bytes());
+    }
+    let page = place(entry, &code)?;
+    let mut jump = vec![0xE9];
+    jump.extend(rel32(entry + 5, page + prologue.len() + 14)?);
+    jump.resize(prologue.len(), 0x90);
+    // SAFETY: the caller's promise.
+    unsafe { write_code(entry, &jump)? };
+    Ok(page)
+}
+
 /// Writes `new` over the code at `at` if the bytes there are `expected`
 /// (refuses, changing nothing, otherwise; the error names what is there).
 ///

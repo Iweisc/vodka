@@ -137,7 +137,7 @@ const QUALITY: Group = Group::New("Quality");
 /// option that is not here is a row of Graphics under Quality, and one of
 /// the untested fields a row of Advanced Graphics, under its own label.
 #[rustfmt::skip]
-const PLACES: [Place; 33] = [
+const PLACES: [Place; 36] = [
     place("display_mode", DISPLAY, SCREEN, "Screen Type", "Borderless fills the whole screen and switches to other windows at once. Windowed is a window with a frame that can be moved. Alt+Enter switches between them."),
     place("frame_rate", DISPLAY, SCREEN, "Frame Rate Limit", "Sets the number of frames per second the game aims for."),
     place("sync_interval", DISPLAY, SCREEN, "VSync", "Sets how many screen refreshes each frame is shown for. This only sets the frame rate while Frame Rate Limit is 0."),
@@ -166,10 +166,13 @@ const PLACES: [Place; 33] = [
     place("frame_generation", GRAPHICS, FRAMES, "Frame Generation", "Generates extra frames between the rendered ones. Requires DLSS, FSR or XeSS upscaling."),
     place("frame_generator", GRAPHICS, FRAMES, "Frame Generation Type", "Selects what generates the extra frames: NVIDIA DLSS, AMD FSR or Intel XeSS."),
     place("reflex", GRAPHICS, FRAMES, "NVIDIA Reflex Low Latency", "Reduces the delay between your input and the picture on NVIDIA cards. Boost also keeps the card at its highest clock speed."),
+    place("frame_warp", GRAPHICS, FRAMES, "NVIDIA Reflex 2 Frame Warp", "Experimental. Warps the 3D view to your latest aim just before it is shown. Requires a GeForce RTX card, nvngx_latewarp.dll and DLSS, FSR or XeSS upscaling. Works alone or with DLSS Frame Generation, not with FSR or XeSS Frame Generation."),
+    place("frame_warp_reach", GRAPHICS, FRAMES, "Frame Warp Reach", "Sets how many degrees Frame Warp may turn a frame. Settings above 1.9 smear edges more."),
     place("texture_detail", GRAPHICS, QUALITY, "Texture Quality", "Lower settings use less video memory. Lower this if the video memory of your card fills up."),
     place("draw_scale", GRAPHICS, QUALITY, "Distance Scaling", "Adjusts the distance at which objects and grass are shown in detail."),
     place("crowd_density", GRAPHICS, QUALITY, "Population Density", "Adjusts the number of pedestrians in the world."),
     place("traffic_density", GRAPHICS, QUALITY, "Traffic Density", "Adjusts the number of moving and parked vehicles in the world."),
+    place("rain_fix", GRAPHICS, QUALITY, "Rain Fix", "Default follows the Rain Fix setting of the launcher. On and Off override it at once. Missions and cutscenes keep their own rain."),
     place("desired_fps", ADVANCED, Group::New("Advanced Graphics"), "Target Frame Rate", "A frame rate the game keeps beside the Frame Rate Limit. No effect of it is known."),
 ];
 
